@@ -11,7 +11,7 @@ review every line: anything unverified is marked `[VERIFY]` for an
 accountable human to confirm with stakeholders.
 
 ## About
-Original tool, developed with AI assistance and human review. It contains
+Original tool, developed with AI assistance. It contains
 no employer material, credentials or personal data.
 
 More evidence-first BA templates (including a free checklist):
