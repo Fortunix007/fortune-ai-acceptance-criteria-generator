@@ -1,0 +1,28 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acceptance Criteria Generator — FORTUNE AI</title>
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.5}
+label{display:block;margin:.8rem 0 .2rem;font-weight:600}input,textarea{width:100%;padding:.6rem;border:1px solid #999;border-radius:8px}
+button{margin-top:1rem;padding:.7rem 1.2rem;border:0;border-radius:8px;background:#0e5a6d;color:#fff;cursor:pointer}
+pre{white-space:pre-wrap;background:#f4f6f7;padding:1rem;border-radius:8px}</style></head><body>
+<h1>Acceptance Criteria Generator</h1>
+<p>Free tool by FORTUNE AI. Drafts Given/When/Then criteria from your story.
+It invents nothing: anything it cannot know is marked [VERIFY] for a human approver.</p>
+<label>As a… (role)</label><input id="role" placeholder="returns-desk colleague">
+<label>I want… (capability)</label><input id="want" placeholder="to scan a receipt and see refund eligibility">
+<label>So that… (benefit)</label><input id="benefit" placeholder="customers are not kept waiting">
+<label>Key business rule (optional)</label><input id="rule" placeholder="Refunds over £150 need manager approval">
+<button onclick="gen()">Generate criteria</button><pre id="out"></pre>
+<script>function gen(){const v=id=>document.getElementById(id).value.trim()||'[VERIFY]';
+const rule=document.getElementById('rule').value.trim();
+document.getElementById('out').textContent=
+`As a ${v('role')}, I want ${v('want')}, so that ${v('benefit')}.
+
+1. Given the preconditions are met [VERIFY: state them], when I ${v('want')}, then the expected result is shown [VERIFY: exact outcome].
+2. Given invalid or missing input, when I proceed, then a clear error is shown and no state changes.
+3. Given I lack permission, when I attempt this, then access is denied and the attempt is audit-logged.
+4. Given no matching records, when I proceed, then an empty state explains what to do next.`+
+(rule?`\n5. Business rule: ${rule} — Given this rule applies, when I proceed, then it is enforced and the outcome recorded.`:'')+
+`\n\nBefore use: verify every [VERIFY] against source policy with the accountable stakeholder.`;}</script>
+<p>Want the full template pack? See the AI-Ready Business Analyst Delivery Toolkit on our store page.</p>
+</body></html>
