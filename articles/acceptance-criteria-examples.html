@@ -1,0 +1,61 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acceptance Criteria Examples: 12 Given/When/Then Patterns That Survive UAT — FORTUNE AI</title>
+<meta name="description" content="Worked acceptance criteria examples for BAs and product owners: happy path, validation, permissions, empty states and audit — plus a free checklist.">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.6}a{color:#0e5a6d}nav,footer{font-size:.9rem;color:#444}</style></head><body>
+<nav><a href="../index.html">Acceptance Criteria Generator</a> · <a href="index.html">All articles</a></nav>
+<h1>Acceptance Criteria Examples: 12 Given/When/Then Patterns That Survive UAT</h1>
+<p>Most acceptance criteria fail in UAT for one reason: they describe the happy</p>
+<p>path and nothing else. Testers then improvise the edge cases, developers</p>
+<p>guess, and the BA becomes the human exception handler. The fix is a small</p>
+<p>set of reusable patterns. Here are twelve, with examples you can adapt.</p>
+<h2>The core pattern</h2>
+<p><strong>Given</strong> [precondition], <strong>when</strong> [action], <strong>then</strong> [observable result].</p>
+<p>If the result cannot be observed or measured, it is not a criterion yet —</p>
+<p>rewrite it until a tester could pass or fail it without asking you.</p>
+<h2>1. Happy path</h2>
+<p>Given a signed-in customer with an eligible order, when they request a</p>
+<p>refund, then the refund is submitted and a reference number is shown.</p>
+<h2>2. Validation error</h2>
+<p>Given the refund amount exceeds the order total, when they submit, then a</p>
+<p>clear error is shown and no refund is created.</p>
+<h2>3. Permission denied</h2>
+<p>Given a user without the refunds permission, when they open the refund</p>
+<p>screen, then access is denied and the attempt is audit-logged.</p>
+<h2>4. Empty state</h2>
+<p>Given no matching orders, when they search, then an empty-state message</p>
+<p>explains what to try next — not a blank page.</p>
+<h2>5. Boundary value</h2>
+<p>Given the approval threshold is £150, when a refund of exactly £150 is</p>
+<p>submitted, then [VERIFY: state whether manager approval is required].</p>
+<p>Boundary rules are where invented assumptions cause defects; confirm them</p>
+<p>with the accountable stakeholder and write the answer down.</p>
+<h2>6. Duplicate submission</h2>
+<p>Given a refund already submitted, when the user double-clicks submit, then</p>
+<p>only one refund exists.</p>
+<h2>7. Timeout / partial failure</h2>
+<p>Given the payment provider times out, when the user retries, then the</p>
+<p>system shows the true status instead of creating a second payment.</p>
+<h2>8. Audit trail</h2>
+<p>Given any state change, when it completes, then who/when/what-changed is</p>
+<p>recorded and visible to authorised users.</p>
+<h2>9. Notification</h2>
+<p>Given a refund is approved, when approval completes, then the customer</p>
+<p>receives confirmation within [VERIFY: agreed timescale] via [channel].</p>
+<h2>10. Accessibility</h2>
+<p>Given keyboard-only navigation, when the user completes the flow, then all</p>
+<p>actions are reachable and focus order is logical.</p>
+<h2>11. Data retention</h2>
+<p>Given a completed case older than [VERIFY: retention period], when the</p>
+<p>retention job runs, then personal data is anonymised per policy.</p>
+<h2>12. Reporting</h2>
+<p>Given refunds in a period, when finance runs the report, then totals</p>
+<p>reconcile to the payment provider to the penny.</p>
+<h2>The [VERIFY] habit</h2>
+<p>Anything you cannot source — thresholds, timescales, retention periods —</p>
+<p>mark [VERIFY] and confirm it. An AI assistant will happily invent a</p>
+<p>plausible number; your criteria must not. This single habit prevents most</p>
+<p>&quot;but the requirement said…&quot; disputes.</p>
+<p>Related reading:  · </p>
+<footer><p>Free resource: <a href="https://akaleme.gumroad.com/l/kpokkb?utm_source=github&utm_medium=organic&utm_campaign=articles">Evidence-First BA Checklist</a>. Educational content developed with AI assistance; verify against your own policies and stakeholders.</p></footer>
+</body></html>

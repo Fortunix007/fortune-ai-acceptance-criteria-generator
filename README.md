@@ -17,5 +17,8 @@ no employer material, credentials or personal data.
 More evidence-first BA templates (including a free checklist):
 https://akaleme.gumroad.com/l/kpokkb?utm_source=github&utm_medium=organic&utm_campaign=ac-generator
 
+## Articles
+Free educational guides: https://fortunix007.github.io/fortune-ai-acceptance-criteria-generator/articles/
+
 ## Licence
 MIT — see LICENSE.
